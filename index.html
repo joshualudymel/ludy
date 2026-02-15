@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scenery Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Fraunces:opsz,wght@9..144,300;9..144,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --gap-size: 24px;
+            --border-radius: 8px;
+            --image-transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.6;
+            padding: 60px 40px;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeIn 1.2s ease-out 0.3s forwards;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            opacity: 0.7;
+            opacity: 0;
+            animation: fadeIn 1.2s ease-out 0.6s forwards;
+        }
+
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--gap-size);
+        }
+
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .image-wrapper:nth-child(1) { animation-delay: 0.1s; }
+        .image-wrapper:nth-child(2) { animation-delay: 0.15s; }
+        .image-wrapper:nth-child(3) { animation-delay: 0.2s; }
+        .image-wrapper:nth-child(4) { animation-delay: 0.25s; }
+        .image-wrapper:nth-child(5) { animation-delay: 0.3s; }
+        .image-wrapper:nth-child(6) { animation-delay: 0.35s; }
+        .image-wrapper:nth-child(n+7) { animation-delay: 0.4s; }
+
+        .image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0);
+            transition: var(--image-transition);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .image-wrapper:hover::before {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: var(--border-radius);
+            transition: var(--image-transition);
+            min-height: 200px;
+            background: #f0f0f0;
+        }
+
+        .image-wrapper:hover .gallery-image {
+            transform: scale(1.02);
+        }
+
+        .placeholder-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.875rem;
+            color: #999;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: fadeIn 1.2s ease-out 1s forwards;
+        }
+
+        footer p {
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding: 40px 20px;
+            }
+
+            header {
+                margin-bottom: 60px;
+            }
+
+            .gallery {
+                gap: 16px;
+            }
+
+            footer {
+                margin-top: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Scenery Gallery</h1>
+        <p class="subtitle">A Collection of Natural Beauty</p>
+    </header>
+
+    <div class="gallery-container">
+        <div class="gallery">
+            <!-- Image 1 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 1" class="gallery-image">
+                <span class="placeholder-text">Image 1</span>
+            </div>
+            <!-- Image 2 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 2" class="gallery-image">
+                <span class="placeholder-text">Image 2</span>
+            </div>
+            <!-- Image 3 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 3" class="gallery-image">
+                <span class="placeholder-text">Image 3</span>
+            </div>
+            <!-- Image 4 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 4" class="gallery-image">
+                <span class="placeholder-text">Image 4</span>
+            </div>
+            <!-- Image 5 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 5" class="gallery-image">
+                <span class="placeholder-text">Image 5</span>
+            </div>
+            <!-- Image 6 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 6" class="gallery-image">
+                <span class="placeholder-text">Image 6</span>
+            </div>
+            <!-- Image 7 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 7" class="gallery-image">
+                <span class="placeholder-text">Image 7</span>
+            </div>
+            <!-- Image 8 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 8" class="gallery-image">
+                <span class="placeholder-text">Image 8</span>
+            </div>
+            <!-- Image 9 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 9" class="gallery-image">
+                <span class="placeholder-text">Image 9</span>
+            </div>
+            <!-- Image 10 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 10" class="gallery-image">
+                <span class="placeholder-text">Image 10</span>
+            </div>
+            <!-- Image 11 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 11" class="gallery-image">
+                <span class="placeholder-text">Image 11</span>
+            </div>
+            <!-- Image 12 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 12" class="gallery-image">
+                <span class="placeholder-text">Image 12</span>
+            </div>
+            <!-- Image 13 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 13" class="gallery-image">
+                <span class="placeholder-text">Image 13</span>
+            </div>
+            <!-- Image 14 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 14" class="gallery-image">
+                <span class="placeholder-text">Image 14</span>
+            </div>
+            <!-- Image 15 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 15" class="gallery-image">
+                <span class="placeholder-text">Image 15</span>
+            </div>
+            <!-- Image 16 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 16" class="gallery-image">
+                <span class="placeholder-text">Image 16</span>
+            </div>
+            <!-- Image 17 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 17" class="gallery-image">
+                <span class="placeholder-text">Image 17</span>
+            </div>
+            <!-- Image 18 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 18" class="gallery-image">
+                <span class="placeholder-text">Image 18</span>
+            </div>
+            <!-- Image 19 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 19" class="gallery-image">
+                <span class="placeholder-text">Image 19</span>
+            </div>
+            <!-- Image 20 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 20" class="gallery-image">
+                <span class="placeholder-text">Image 20</span>
+            </div>
+            <!-- Image 21 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 21" class="gallery-image">
+                <span class="placeholder-text">Image 21</span>
+            </div>
+            <!-- Image 22 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 22" class="gallery-image">
+                <span class="placeholder-text">Image 22</span>
+            </div>
+            <!-- Image 23 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 23" class="gallery-image">
+                <span class="placeholder-text">Image 23</span>
+            </div>
+            <!-- Image 24 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 24" class="gallery-image">
+                <span class="placeholder-text">Image 24</span>
+            </div>
+            <!-- Image 25 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 25" class="gallery-image">
+                <span class="placeholder-text">Image 25</span>
+            </div>
+            <!-- Image 26 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 26" class="gallery-image">
+                <span class="placeholder-text">Image 26</span>
+            </div>
+            <!-- Image 27 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 27" class="gallery-image">
+                <span class="placeholder-text">Image 27</span>
+            </div>
+            <!-- Image 28 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 28" class="gallery-image">
+                <span class="placeholder-text">Image 28</span>
+            </div>
+            <!-- Image 29 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 29" class="gallery-image">
+                <span class="placeholder-text">Image 29</span>
+            </div>
+            <!-- Image 30 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 30" class="gallery-image">
+                <span class="placeholder-text">Image 30</span>
+            </div>
+            <!-- Image 31 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 31" class="gallery-image">
+                <span class="placeholder-text">Image 31</span>
+            </div>
+            <!-- Image 32 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 32" class="gallery-image">
+                <span class="placeholder-text">Image 32</span>
+            </div>
+            <!-- Image 33 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 33" class="gallery-image">
+                <span class="placeholder-text">Image 33</span>
+            </div>
+            <!-- Image 34 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 34" class="gallery-image">
+                <span class="placeholder-text">Image 34</span>
+            </div>
+            <!-- Image 35 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 35" class="gallery-image">
+                <span class="placeholder-text">Image 35</span>
+            </div>
+            <!-- Image 36 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 36" class="gallery-image">
+                <span class="placeholder-text">Image 36</span>
+            </div>
+            <!-- Image 37 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 37" class="gallery-image">
+                <span class="placeholder-text">Image 37</span>
+            </div>
+            <!-- Image 38 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 38" class="gallery-image">
+                <span class="placeholder-text">Image 38</span>
+            </div>
+            <!-- Image 39 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 39" class="gallery-image">
+                <span class="placeholder-text">Image 39</span>
+            </div>
+            <!-- Image 40 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 40" class="gallery-image">
+                <span class="placeholder-text">Image 40</span>
+            </div>
+            <!-- Image 41 -->
+            <div class="image-wrapper">
+                <img src="" alt="Scenery photo 41" class="gallery-image">
+                <span class="placeholder-text">Image 41</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>41 Images • Scenery Collection</p>
+    </footer>
+</body>
+</html>
